@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Links this project to its User Secrets file, one of the places the connection string can live outside the repo -->
+    <UserSecretsId>558985e5-3ed6-4ae8-a8d0-98b6b987fff2</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ADO.NET provider for SQL Server. The only data-access package: no Entity Framework, no Dapper -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only an example to copy from (see the README), never deployed -->
+    <Content Update="appsettings.Development.example.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+</Project>

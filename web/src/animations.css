@@ -1,0 +1,374 @@
+/* animations.css: everything that moves.
+   A @keyframes block describes a movement; a class below it says which element plays it.
+   Only transform and opacity are animated (the browser can move those without redrawing the page). */
+
+/* ---------- Coming in ---------- */
+
+/* A page fades in when the route changes */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.page {
+  animation: page-in 0.35s ease-out;
+}
+
+/* Cards and rows rise in one after the other.
+   Each element gets its position in the list as --i (style={{ "--i": index }}), and waits 60ms per position. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Drop-down boxes and panels */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+.panel {
+  animation: drop-in 0.22s ease-out;
+  transform-origin: top right;
+}
+
+/* ---------- Background ---------- */
+
+@keyframes drift {
+  50% {
+    transform: translate(-60px, 50px) scale(1.15);
+  }
+}
+
+.glow {
+  animation: drift 18s ease-in-out infinite;
+}
+
+.glow.cyan {
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.backdrop .spark {
+  animation: twinkle 4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.7s); /* a negative delay starts each spark at a different point */
+}
+
+/* ---------- Logo ---------- */
+
+/* The name is drawn like a neon tube being switched on.
+   The path has pathLength="1", so a dash of 1 is the whole line; moving the offset from 1 to 0 reveals it. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.4;
+  }
+  12% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  24% {
+    opacity: 1;
+  }
+}
+
+.logo-letters {
+  stroke-dasharray: 1;
+  animation: draw 1.4s ease-out both, flicker 1.2s 1.4s linear;
+}
+
+.logo-pin {
+  transform-box: fill-box; /* rotate around the pin itself, not the corner of the picture */
+  transform-origin: 50% 100%;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.logo:hover .logo-pin {
+  transform: translateY(-14px) rotate(-6deg);
+}
+
+.logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-bright 2.6s ease-in-out infinite;
+}
+
+@keyframes twinkle-bright {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(0.55) rotate(45deg);
+  }
+}
+
+/* ---------- Things you point at or press ---------- */
+
+.nav a,
+.chip {
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.nav a::after {
+  transition: transform 0.25s ease;
+}
+
+.btn {
+  transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.chip:active {
+  transform: scale(0.94);
+}
+
+.event-card,
+.list-row {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.banner img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.event-card:hover .banner img {
+  transform: scale(1.08);
+}
+
+input,
+select,
+textarea,
+.search {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* ---------- Featured events: a border of light that turns ---------- */
+
+/* @property lets the browser animate a custom property as an angle */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes turn {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Two backgrounds: the card colour fills the inside, the turning gradient shows only in the border */
+.event-card.featured {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--angle), var(--pink), var(--cyan), var(--pink)) border-box;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards, turn 5s linear infinite;
+  animation-delay: calc(var(--i, 0) * 60ms), 0s;
+}
+
+/* ---------- "Now" badge and unread dot: a ring that pulses outwards ---------- */
+
+@keyframes pulse-ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(255, 61, 139, 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(255, 61, 139, 0);
+  }
+}
+
+.badge.now,
+.dot.on {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes pulse-ring-cyan {
+  from {
+    box-shadow: 0 0 0 0 rgba(79, 216, 232, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 8px rgba(79, 216, 232, 0);
+  }
+}
+
+.dot.ok {
+  animation: pulse-ring-cyan 2s ease-out infinite;
+}
+
+/* ---------- Meters and bars grow from the left ---------- */
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.meter span,
+.bar {
+  transform-origin: left;
+  animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 150ms);
+  transition: width 0.6s ease; /* when the number changes after a reservation */
+}
+
+/* ---------- Loading placeholder: a band of light sweeps across ---------- */
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  background-size: 200% 100%;
+  background-position: 200% 0;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- Illustrations float ---------- */
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.empty img {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ---------- Toast ---------- */
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.95);
+  }
+}
+
+.toast {
+  transform: translateX(-50%); /* centred; the animation ends here */
+  animation: toast-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast .spark {
+  animation: spin 3s linear infinite;
+}
+
+/* ---------- Spark burst (after a successful reservation or review) ---------- */
+
+/* Each spark has its own direction in --angle-out: it turns that way, flies out and fades */
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: rotate(var(--angle-out)) translateY(0) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--angle-out)) translateY(-110px) scale(1.3);
+  }
+}
+
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+.burst .spark {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  animation: burst 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+
+/* ---------- Score picker ---------- */
+
+.sparks-input button {
+  transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1), color 0.15s;
+}
+
+.sparks-input button:hover {
+  transform: scale(1.3) rotate(20deg);
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.45) rotate(45deg);
+  }
+}
+
+.sparks-input button.lit .spark {
+  animation: pop 0.35s ease-out;
+}
+
+/* ---------- People who asked their system for less motion get none ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

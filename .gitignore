@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------------------------
+# Local configuration and secrets (the committed *.example files show what goes in them)
+# ---------------------------------------------------------------------------------------------
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.publishsettings
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------------------------
+# .NET build output and IDE files
+# ---------------------------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Pp]ublish/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.DotSettings.user
+TestResults/
+*.trx
+
+# ---------------------------------------------------------------------------------------------
+# Node / React (Vite)
+# ---------------------------------------------------------------------------------------------
+node_modules/
+dist/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------------------------
+# Logs, temp files, OS junk
+# ---------------------------------------------------------------------------------------------
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------------------------
+# Local AI assistant settings
+# ---------------------------------------------------------------------------------------------
+.claude/
+CLAUDE.local.md

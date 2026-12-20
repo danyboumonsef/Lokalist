@@ -1,0 +1,119 @@
+%% Data model of the EventDiscovery database, read from the built tables (database/02_tables.sql).
+%% PK = primary key, FK = foreign key, UK = part of a UNIQUE constraint or unique index.
+%% Rendered to docs/data-model.png. GitHub also draws this file directly.
+erDiagram
+    Areas            ||--o{ Venues          : "is the area of"
+    Users            ||--o{ Venues          : "owns"
+    Venues           ||--o{ Events          : "hosts"
+    Categories       ||--o{ Events          : "classifies"
+    Events           ||--o{ Reservations    : "receives"
+    Users            ||--o{ Reservations    : "makes"
+    Reservations     ||--o{ Notifications   : "is told by"
+    Events           ||--o{ EventPerformers : "books"
+    Performers       ||--o{ EventPerformers : "plays at"
+    PerformanceTypes ||--o{ Performers      : "is the type of"
+    Events           ||--o{ Reviews         : "is reviewed in"
+    Users            ||--o{ Reviews         : "writes"
+    Reviews          ||--|{ ReviewScores    : "has 4"
+    ReviewAspects    ||--o{ ReviewScores    : "is scored in"
+    Venues           ||--o{ Payments        : "pays"
+    Events           |o--o{ Payments        : "featured fee for"
+    EventPerformers  |o--o{ Payments        : "hosting fee for"
+
+    Areas {
+        int AreaID PK
+        nvarchar Name UK
+    }
+    Categories {
+        int CategoryID PK
+        nvarchar Name UK
+    }
+    PerformanceTypes {
+        int PerformanceTypeID PK
+        nvarchar Name UK
+    }
+    ReviewAspects {
+        int AspectID PK
+        nvarchar Name UK
+        varchar AppliesTo "Event or Venue"
+    }
+    Users {
+        int UserID PK
+        nvarchar Name
+        nvarchar Username UK
+        nvarchar Email UK
+        varchar Role "Visitor, Owner, Admin"
+        binary PasswordHash "NULL: no password"
+        binary PasswordSalt "NULL: no password"
+    }
+    Venues {
+        int VenueID PK
+        int OwnerID FK
+        int AreaID FK
+        nvarchar Name
+        nvarchar Address
+        decimal AvgRating "kept by trigger"
+    }
+    Performers {
+        int PerformerID PK
+        int PerformanceTypeID FK
+        nvarchar Name
+        varchar Phone
+    }
+    Events {
+        int EventID PK
+        int VenueID FK
+        int CategoryID FK
+        nvarchar Title
+        nvarchar Description
+        datetime2 StartTime
+        datetime2 EndTime "after StartTime"
+        int Capacity "greater than 0"
+        int ReservedCount "0 to Capacity"
+        varchar Status "Active, Cancelled"
+        datetime2 CancelledAt
+        datetime2 FeaturedUntil
+        rowversion RowVer
+    }
+    EventPerformers {
+        int EventID PK, FK
+        int PerformerID PK, FK
+        decimal HostingFee "0 or more"
+    }
+    Reservations {
+        int ReservationID PK
+        int EventID FK, UK "300,000 rows"
+        int UserID FK, UK "one Active per user per event"
+        varchar Status "Active, Cancelled"
+        datetime2 CreatedAt
+        datetime2 CancelledAt
+    }
+    Notifications {
+        int NotificationID PK
+        int ReservationID FK
+        nvarchar Message
+        datetime2 CreatedAt
+        bit IsRead
+    }
+    Reviews {
+        int ReviewID PK
+        int EventID FK, UK
+        int UserID FK, UK "one per user per event"
+        nvarchar Comment
+        datetime2 CreatedAt
+    }
+    ReviewScores {
+        int ReviewID PK, FK
+        int AspectID PK, FK
+        tinyint Score "1 to 5"
+    }
+    Payments {
+        int PaymentID PK
+        varchar PaymentType "ListingFee, FeaturedEvent, HostingFee"
+        decimal Amount "greater than 0"
+        datetime2 PaidAt
+        int VenueID FK, UK
+        int EventID FK
+        int PerformerID FK
+        date PeriodMonth UK "one listing fee per venue per month"
+    }

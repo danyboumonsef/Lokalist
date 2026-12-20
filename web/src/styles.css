@@ -1,0 +1,1061 @@
+/* styles.css: the Lokalist "Neon" look. Colours, layout and every component.
+   Everything that moves is in animations.css. */
+
+/* ---------- Colours (the same values as the brand sheet) ---------- */
+
+:root {
+  --bg: #121019; /* almost black, hint of purple */
+  --card: #1e1a29; /* one step lighter: cards */
+  --raised: #2a2338; /* one more step: boxes inside cards, inputs */
+  --pink: #ff3d8b; /* main colour: buttons, selected items */
+  --cyan: #4fd8e8; /* second colour: small highlights, success */
+  --text: #f4f1fa;
+  --muted: #a9a3bd; /* less important text */
+  --grey: #8a82a6;
+  --dim: #4a4166;
+  --line: rgba(255, 255, 255, 0.07); /* thin borders */
+  --radius: 16px;
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+a {
+  color: var(--cyan);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+/* The small cyan label above a title, as on the brand sheet */
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Pink-to-cyan text for the big headings */
+.neon-text {
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Layout ---------- */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Background (glows and sparks behind every page) ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.2;
+}
+
+.glow.pink {
+  background: var(--pink);
+  top: -220px;
+  right: -160px;
+}
+
+.glow.cyan {
+  background: var(--cyan);
+  bottom: -300px;
+  left: -220px;
+  opacity: 0.12;
+}
+
+.spark {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.backdrop .spark {
+  position: absolute;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px;
+  background: rgba(18, 16, 25, 0.72);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  height: 32px;
+  overflow: visible;
+}
+
+.logo-word {
+  height: 21px;
+  overflow: visible;
+}
+
+.logo-letters {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.nav a {
+  position: relative;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a.current {
+  color: var(--text);
+}
+
+/* The glowing line under a link; animations.css slides it in */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+  transform: scaleX(0);
+}
+
+.nav a.current::after,
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  color: var(--bg);
+  font-weight: 800;
+}
+
+/* On a phone: logo and user on the first line, the links on a line of their own */
+@media (max-width: 720px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 10px 16px;
+  }
+
+  .logo {
+    flex: 1;
+  }
+
+  .nav {
+    order: 3; /* after the user chip, although it comes before it in the HTML */
+    flex-basis: 100%;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .page {
+    padding: 24px 16px 48px;
+  }
+}
+
+/* ---------- Sign-in pages (visitor and business) ---------- */
+
+/* A photo on the left, the form on the right; on a phone the photo goes on top */
+.sign-in-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.sign-in-photo {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--raised);
+}
+
+.sign-in-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sign-in-photo-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 90px 26px 24px;
+  background: linear-gradient(transparent, rgba(18, 16, 25, 0.94));
+}
+
+.sign-in-photo-text h2 {
+  font-size: 26px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points .spark {
+  color: var(--cyan);
+}
+
+.sign-in-form {
+  gap: 14px;
+  padding: 28px;
+}
+
+/* "Own a venue? Lokalist for businesses ›": the way to the other sign-in page */
+.switch-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--dim);
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.switch-panel strong {
+  display: block;
+  color: var(--cyan);
+}
+
+.switch-panel:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(79, 216, 232, 0.12);
+}
+
+.switch-arrow {
+  color: var(--cyan);
+  font-size: 26px;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .sign-in-page {
+    grid-template-columns: 1fr;
+  }
+
+  .sign-in-photo {
+    min-height: 200px;
+  }
+
+  .sign-in-photo-text {
+    padding: 60px 18px 16px;
+  }
+
+  .points {
+    display: none; /* the form says the same thing, and the phone has little room */
+  }
+
+  .sign-in-form {
+    padding: 20px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--pink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.18), 0 10px 26px -8px var(--pink);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--dim);
+  color: var(--text);
+}
+
+.btn.ghost:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(79, 216, 232, 0.12);
+}
+
+.btn.danger {
+  background: transparent;
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.btn.small {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.btn.big {
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Forms ---------- */
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  color-scheme: dark; /* dark calendar and dropdown from the browser */
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(79, 216, 232, 0.15);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The search box on the Today page */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.search:focus-within {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(255, 61, 139, 0.15), 0 0 40px -10px var(--pink);
+}
+
+.search svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke: var(--grey);
+}
+
+.search input {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 8px 0;
+  font-size: 16px;
+}
+
+/* The area picker written inside the big heading */
+.area-select {
+  width: auto;
+  field-sizing: content; /* as wide as the chosen name, not as the longest one */
+  padding: 0 34px 0 0;
+  border: 0;
+  border-bottom: 3px solid var(--pink);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.area-select option {
+  background: var(--card);
+  font-size: 16px;
+}
+
+/* ---------- Chips, badges, pills ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--dim);
+}
+
+.chip.selected {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--bg);
+  box-shadow: 0 0 22px -6px var(--pink);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge.pink {
+  background: var(--pink);
+  color: var(--bg);
+}
+
+.badge.cyan {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+.badge.outline {
+  background: none;
+  border: 1px solid var(--dim);
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(79, 216, 232, 0.12);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill.full {
+  background: var(--raised);
+  color: var(--grey);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.rating .spark {
+  width: 12px;
+  height: 12px;
+  color: var(--pink);
+}
+
+/* A thin line between two reviews on the Event page */
+.review + .review {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card.padded {
+  padding: 20px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-card:hover {
+  border-color: rgba(255, 61, 139, 0.55);
+  box-shadow: 0 18px 40px -18px rgba(255, 61, 139, 0.6);
+}
+
+.banner {
+  position: relative;
+  aspect-ratio: 360 / 160;
+  overflow: hidden;
+  background: var(--raised);
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A light shade at the top and bottom of the photo, so the badges stay readable on a bright picture */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 25, 0.45), transparent 40%, transparent 70%, rgba(30, 26, 41, 0.55));
+  pointer-events: none;
+}
+
+.banner .badges {
+  position: absolute;
+  z-index: 1; /* above the shade */
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Event page ---------- */
+
+.event-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+
+.event-hero .banner {
+  aspect-ratio: 360 / 120;
+}
+
+.event-hero-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 60px 28px 22px;
+  background: linear-gradient(transparent, rgba(18, 16, 25, 0.92));
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* How full an event is */
+.meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  box-shadow: 0 0 12px var(--pink);
+}
+
+.reserve-box {
+  position: relative; /* the spark burst is placed inside it */
+}
+
+/* ---------- Lists (reservations, notifications, owner events) ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.list-row:hover {
+  border-color: var(--dim);
+}
+
+.list-row .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-row.selected {
+  border-color: var(--pink);
+  box-shadow: 0 0 26px -10px var(--pink);
+}
+
+.list-row.clickable {
+  cursor: pointer;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.dot.on {
+  background: var(--pink);
+}
+
+.dot.ok {
+  background: var(--cyan);
+}
+
+.panel {
+  margin-top: -4px;
+  padding: 16px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* A panel already has the input colour, so inputs inside it go one step darker */
+.panel input,
+.panel select,
+.panel textarea {
+  background: var(--card);
+}
+
+/* ---------- Tables (attendees, reports) ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.table td {
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The revenue bar of one month */
+.bar {
+  height: 10px;
+  min-width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.rank.first {
+  background: var(--pink);
+  color: var(--bg);
+  box-shadow: 0 0 20px -4px var(--pink);
+}
+
+/* ---------- Score picker (reviews) ---------- */
+
+.sparks-input {
+  display: flex;
+  gap: 4px;
+}
+
+.sparks-input button {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.sparks-input button.lit {
+  color: var(--pink);
+}
+
+.sparks-input .spark {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* ---------- Empty and error states ---------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty img {
+  width: 200px;
+  height: auto;
+}
+
+/* ---------- Loading placeholder ---------- */
+
+.skeleton {
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.skeleton.card-shape {
+  height: 250px;
+}
+
+.skeleton.row-shape {
+  height: 68px;
+  border-radius: 14px;
+}
+
+/* ---------- Toast (the message that slides up from the bottom) ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border: 1px solid var(--cyan);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 40px -10px var(--cyan), 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+  font-weight: 600;
+}
+
+.toast.error {
+  border-color: var(--pink);
+  box-shadow: 0 0 40px -10px var(--pink), 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+}
+
+.toast .spark {
+  color: var(--cyan);
+}
+
+.toast.error .spark {
+  color: var(--pink);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--grey);
+  font-size: 12px;
+}
