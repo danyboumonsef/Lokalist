@@ -44,14 +44,6 @@ React app (http://localhost:3000)  ->  Web API (http://localhost:5000)  ->  SQL 
          fetch, JSON                      ADO.NET, stored procedures only        login EventApp: EXECUTE only
 ```
 
-## Screenshots
-
-<!-- Add images to docs/screenshots/ and replace the placeholders below. -->
-
-| Tonight in an area | Event page | Business dashboard |
-| --- | --- | --- |
-| _screenshot coming soon_ | _screenshot coming soon_ | _screenshot coming soon_ |
-
 Data model: [docs/data-model.png](docs/data-model.png) (source: [docs/data-model.mmd](docs/data-model.mmd)).
 
 ## Prerequisites
