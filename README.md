@@ -27,7 +27,7 @@ in SQL Server, and the API and React app sit on top of it.
 
 ## Live demo
 
-There is a website at <DEMO_URL>. It is a **demo**, not the real code: it runs this application on sample data,
+There is a website at https://lokalist.runasp.net/. It is a **demo**, not the real code: it runs this application on sample data,
 restarts every day and removes anything visitors add, so there are always upcoming events listed. The real
 application is the code in this repository.
 
